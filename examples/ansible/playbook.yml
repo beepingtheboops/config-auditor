@@ -1,0 +1,21 @@
+- name: Configure web servers
+  hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: latest          # AN003
+
+    - name: Fetch artifact over TLS
+      ansible.builtin.get_url:
+        url: https://example.com/app.tgz
+        dest: /opt/app.tgz
+        validate_certs: false  # AN001
+
+    - name: Create app user
+      ansible.builtin.user:
+        name: app
+        password: "PlainTextPass123"  # AN002
+
+    - ansible.builtin.command: /opt/app/migrate.sh   # AN004 (no name) + AN005 (no changed_when)

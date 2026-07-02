@@ -1,0 +1,22 @@
+!
+hostname edge-router
+!
+enable password cisco123
+!
+username admin password 0 admin123
+!
+no service password-encryption
+!
+snmp-server community public RO
+!
+ip http server
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+!
+line vty 0 4
+ transport input telnet
+ login local
+!
+end

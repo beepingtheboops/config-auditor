@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  template:
+    spec:
+      hostNetwork: true          # K8S003
+      containers:
+        - name: app
+          image: nginx:latest    # K8S004
+          securityContext:
+            privileged: true      # K8S001
+            capabilities:
+              add: ["NET_ADMIN"]  # K8S006
+          # K8S002 (no resources), K8S005 (no runAsNonRoot)
