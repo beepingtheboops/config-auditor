@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "config-auditor"
+version = "0.1.0"
+description = "Policy-as-code compliance auditor for Terraform, Ansible, Cisco IOS, Kubernetes, and Dockerfiles."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Matt Willson" }]
+keywords = ["compliance", "security", "terraform", "ansible", "cisco",
+            "kubernetes", "dockerfile", "policy-as-code", "iac", "devsecops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: System Administrators",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = ["PyYAML>=6.0", "python-hcl2>=4.3,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+confaudit = "confaudit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/beepingtheboops/config-auditor"
+Repository = "https://github.com/beepingtheboops/config-auditor"
+
+[tool.setuptools.packages.find]
+include = ["confaudit*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
